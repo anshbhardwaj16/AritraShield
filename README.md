@@ -11,16 +11,18 @@
 *Built with Kotlin 2.0, Jetpack Compose, Material 3 Expressive, Room, Shizuku, and a native Go `gVisor` + `tun2socks` bonding engine.*
 
 <p>
-  <a href="https://github.com/Dipti926/AritraShield/actions/workflows/release.yml"><img src="https://github.com/Dipti926/AritraShield/actions/workflows/release.yml/badge.svg" alt="Build & Release APK" /></a>
-  <a href="https://github.com/Dipti926/AritraShield/releases/latest"><img src="https://img.shields.io/github/v/release/Dipti926/AritraShield?color=0ea5e9&label=Release&style=flat-square" alt="Latest Release" /></a>
-  <a href="https://github.com/Dipti926/AritraShield/releases"><img src="https://img.shields.io/github/downloads/Dipti926/AritraShield/total?color=10b981&label=Downloads&style=flat-square" alt="Total Downloads" /></a>
+  <a href="https://github.com/anshbhardwaj16/AritraShield/actions/workflows/release.yml"><img src="https://github.com/anshbhardwaj16/AritraShield/actions/workflows/release.yml/badge.svg" alt="Build & Release APK" /></a>
+  <a href="https://github.com/anshbhardwaj16/AritraShield/releases/latest"><img src="https://img.shields.io/github/v/release/anshbhardwaj16/AritraShield?color=0ea5e9&label=Release&style=flat-square" alt="Latest Release" /></a>
+  <a href="https://github.com/anshbhardwaj16/AritraShield/releases"><img src="https://img.shields.io/github/downloads/anshbhardwaj16/AritraShield/total?color=10b981&label=Downloads&style=flat-square" alt="Total Downloads" /></a>
   <img src="https://img.shields.io/badge/Android-8.0%E2%80%9315%20(API%2026--35)-10b981?style=flat-square&logo=android&logoColor=white" alt="Android 8.0-15" />
   <img src="https://img.shields.io/badge/UI-Material%203%20Expressive-6366f1?style=flat-square" alt="Material 3 Expressive" />
   <img src="https://img.shields.io/badge/Engine-Go%20%2B%20gVisor-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go gVisor" />
-  <a href="https://github.com/Dipti926"><img src="https://img.shields.io/badge/Owner-Dipti926-38bdf8?style=flat-square&logo=github&logoColor=white" alt="Owner Dipti926" /></a>
+  <a href="https://github.com/Dipti926/AritraShield"><img src="https://img.shields.io/badge/Upstream-Dipti926-38bdf8?style=flat-square&logo=github&logoColor=white" alt="Upstream Dipti926" /></a>
 </p>
 
-**[🌐 Landing Page](https://dipti926.github.io/AritraShield/)** · **[⬇️ Download v2.7.0 Release APK](https://github.com/Dipti926/AritraShield/releases/download/v2.7.0/AritraShield-v2.7.0-release.apk)** · **[🐞 Debug APK](https://github.com/Dipti926/AritraShield/releases/download/v2.7.0/AritraShield-v2.7.0-debug.apk)** · **[📋 Changelog](CHANGELOG.md)** · **[✉️ Report Bug / Contact](https://github.com/Dipti926/AritraShield/issues)**
+**[⬇️ Download v4.1.0-sec Release APK (Recommended)](https://github.com/anshbhardwaj16/AritraShield/releases/download/v4.1.0-sec/AritraShield-v4.1.0-sec-release.apk)** · **[🐞 Debug APK](https://github.com/anshbhardwaj16/AritraShield/releases/download/v4.1.0-sec/AritraShield-v4.1.0-sec-debug.apk)** · **[📦 Latest Release](https://github.com/anshbhardwaj16/AritraShield/releases/tag/v4.1.0-sec)** · **[📋 Changelog](CHANGELOG.md)**
+
+> **Security-Hardened Fork:** This fork (`anshbhardwaj16/AritraShield`) patches Shizuku shell command injection, upgrades the speed test probe to TLS (port 443), enforces HTTPS-only blocklist downloads/redirects, and disables Android cloud backups/device transfers for firewall rules and DNS logs.
 
 </div>
 
@@ -76,8 +78,10 @@ AritraShield brings three flagship networking & privacy tools together on Androi
 
 | Build | File | Notes |
 | :--- | :--- | :--- |
-| **Release** *(Recommended)* | [`AritraShield-v2.7.0-release.apk`](https://github.com/Dipti926/AritraShield/releases/download/v2.7.0/AritraShield-v2.7.0-release.apk) | Optimized production build (~22.2 MB) |
-| **Debug** | [`AritraShield-v2.7.0-debug.apk`](https://github.com/Dipti926/AritraShield/releases/download/v2.7.0/AritraShield-v2.7.0-debug.apk) | Debuggable build, same signing key (~29.4 MB) |
+| **Release** *(Recommended)* | [`AritraShield-v4.1.0-sec-release.apk`](https://github.com/anshbhardwaj16/AritraShield/releases/download/v4.1.0-sec/AritraShield-v4.1.0-sec-release.apk) | Security-hardened `v4.1.0` production build (~22.4 MB) |
+| **Debug** | [`AritraShield-v4.1.0-sec-debug.apk`](https://github.com/anshbhardwaj16/AritraShield/releases/download/v4.1.0-sec/AritraShield-v4.1.0-sec-debug.apk) | Security-hardened debuggable build (~29.8 MB) |
+
+> **Install Note:** Signed with this fork's build keystore (not upstream's release keystore). Uninstall any existing official AritraShield build before installing this APK.
 
 > **Tip on Speed Tests:** Multi-connection benchmarks (**Fast.com**, **Ookla Speedtest Multi**) accurately measure bonded dual-lane throughput. Google Search's embedded single-stream speed test widget (`M-Lab`) can error when traffic splits across two different public IPs/families — switch to **Failover** mode if testing specifically with Google's widget.
 
@@ -113,7 +117,7 @@ AritraShield/
 - **Gradle 8.10.2** (via `./gradlew`)
 
 ```bash
-git clone https://github.com/Dipti926/AritraShield.git
+git clone https://github.com/anshbhardwaj16/AritraShield.git
 cd AritraShield
 
 # 1. Build the native Go bonding + DNS filter AAR
@@ -136,6 +140,7 @@ export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/29.0.14206865"
 - [x] **`v2.5.0`** — AdBlock Performance (24h blocked count, block rate %, session timer), Status Bar speed indicator, live notification settings, real-time Network Binding Gain card, and idle-aware battery optimizations.
 - [x] **`v2.6.0`** — Core stability overhaul: fixed DNS reader timeout bug, TTL-respecting DNS cache + 1.5s dual-network failover, MTU `1400`, explicit `VpnService.protect(fd)` + `android_setsocknetwork()`, 60s UDP/QUIC + Block QUIC toggle, failure-strike & RTT>250ms penalties, Per-App VPN Bypass, Diagnostics Log, and live `KB/s`/`MB/s` readouts.
 - [x] **`v2.7.0`** — Immediate Start VPN crash fix (`LocalAddr()` Go nil-deref panic, Android 14+ `specialUse` FGS, off-main-thread `Dispatchers.IO` service), fixed Per-App VPN Bypass, passive-first TCP RTT monitoring + screen-off power-save mode, and in-app `AppCrashLogger` stack trace viewer with Copy/Clear.
+- [x] **`v4.1.0-sec`** *(This Fork)* — Fixed Shizuku shell command injection with strict input allowlisting, upgraded speed test to TLS (port `443`), enforced HTTPS-only blocklist downloads/redirects, and disabled automatic Android cloud backups and device transfers.
 
 ---
 

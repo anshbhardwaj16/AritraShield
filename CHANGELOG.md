@@ -2,6 +2,16 @@
 
 All notable changes to **AritraShield** are documented in this file.
 
+## [v4.1.0-sec] — 2026-12-31
+
+### Security & Privacy Hardening
+- **High — Fixed Shizuku shell command injection (`ShizukuFirewallManager.kt`):** Added strict allowlist validation for Private DNS hostnames (`isValidPrivateDnsHostname`), Android package names (`isValidPackageName`), and UIDs (`isValidUid`) before executing any `sh -c` command via `Shizuku.newProcess`. Hardened `importRulesJson()` to skip invalid package names/negative UIDs, cap `appName` length, and normalize `firewallMode` to `ALLOW` / `SOFT_ALLOW` / `BLOCK`. Added unit tests in `ShizukuInputValidationTest.kt`.
+- **Medium — Encrypted speed test (`DualSpeedTestRunner.kt`):** Upgraded `speed.cloudflare.com` download probes from plaintext HTTP (port `80`) to TLS (port `443`) using `SSLSocket` with hostname verification.
+- **Medium — HTTPS-only blocklist sync (`DnsFilterEngine.kt`):** Rejected non-`https://` blocklist URLs before connecting and refused non-HTTPS redirect targets.
+- **Low–Medium — Disabled automatic Android backups (`AndroidManifest.xml`, `backup_rules.xml`, `data_extraction_rules.xml`):** Set `android:allowBackup="false"` and excluded `sharedpref` and `database` (`aritrashield.db`) from cloud backups and device transfers.
+
+> **Install Note:** Signed with this fork's build keystore (not upstream's release keystore). Uninstall any existing official AritraShield build before installing this APK.
+
 ## [v4.1.0] — 2026-12-31
 
 ### Improved (Direct Port of Upstream `net-merge` Battery-Gentle Mobile Engine)
